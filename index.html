@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiajian Chang portfolio</title>
+<meta name="claude:search" content="Portfolio page for robotics engineer Jiajian Chang. It presents three projects with silent video clips and measured results: UAV directional communication and localization, a quadruped farm patrol robot, and industrial AMR navigation and localization. It also lists publications, experience, education, skills and contact links. A single-page personal website, also usable as an online résumé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{/* layout: navy header band with headline + three platform tiles; each project = narrative beside a spec sheet, then a video stage with a clip list */
+--bg:#f5f7fa;--surface:#ffffff;--ink:#0c1a2e;--muted:#55627a;--line:#d8dfe9;--accent:#1d4fd7;--band:#0c1b33;--band-ink:#f3f6fb;--band-muted:#a8b6ce;--band-accent:#8fb3ff;--band-line:#2a3b5c;--photo-ink:#ffffff;--photo-shade:rgba(6,14,28,.84);--stage:#070f1d;
+--display:"Archivo","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#080e18;--surface:#101a2b;--ink:#e7edf6;--muted:#94a2b8;--line:#22304a;--accent:#7ea8ff;--band:#0f1d38}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#080e18;--surface:#101a2b;--ink:#e7edf6;--muted:#94a2b8;--line:#22304a;--accent:#7ea8ff;--band:#0f1d38}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.band{background:var(--band);color:var(--band-ink);--ink:var(--band-ink);--bg:var(--band);--muted:var(--band-muted);--accent:var(--band-accent);--line:var(--band-line)}
+.band+.wrap>section:first-of-type{border-top:0}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.sec-h{font-stretch:112%;font-weight:800;font-size:clamp(28px,4.2vw,46px);line-height:1.06;letter-spacing:-.015em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.mark{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.top nav{display:flex;gap:6px 22px;flex-wrap:wrap}
+.top nav a{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink);text-decoration:underline}
+.hero{padding:64px 0 72px}
+.hero h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5.9vw,68px);line-height:1.04;letter-spacing:-.018em}
+.hero h1 a{color:var(--accent);text-decoration-thickness:.06em;text-underline-offset:.12em}
+.lede{max-width:62ch;margin:28px 0 0;color:var(--muted);font-size:19px;line-height:1.55}
+.lede strong{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border:1px solid var(--ink);border-radius:999px;font:500 15px/1.3 var(--body);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:52px}
+.tile{position:relative;display:block;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:var(--line);text-decoration:none;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.tile:nth-child(2){animation-delay:.09s}
+.tile:nth-child(3){animation-delay:.18s}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--photo-shade),transparent 64%)}
+.tile-txt{position:absolute;left:18px;right:18px;bottom:15px;z-index:1;color:var(--photo-ink)}
+.tile-word{display:block;font-family:var(--display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(34px,4.6vw,54px);line-height:1;letter-spacing:-.01em}
+.tile-sub{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+<header class="top">
+  <a class="mark" href="#top">Jiajian Chang</a>
+  <nav aria-label="Sections">
+    <a href="#uav">Aerial</a>
+    <a href="#quadruped">Legged</a>
+    <a href="#amr">Wheeled</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <h1>Jiajian Chang builds localization and navigation for robots that <a href="#uav">fly</a>, <a href="#quadruped">walk</a> and <a href="#amr">roll</a>.</h1>
+  <p class="lede"><strong>Robotics engineer at Bayro</strong>, building the navigation and localization stack for industrial AMRs. Before that: Ph.D. research at UT Arlington on UAV communication and GPS-denied localization, and a summer at EmbodyX putting a quadruped to work on farmland.</p>
+  <div class="links">
+    <a class="btn solid" href="mailto:jiajianchang1994@gmail.com">jiajianchang1994@gmail.com</a>
+    <button class="btn copy" type="button" data-copy="jiajianchang1994@gmail.com">Copy email</button>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#uav">
+      <img src="uav-pair.jpg" width="720" height="1280" alt="Two multirotor UAVs with antenna payloads flying low over a grass field" style="object-position:50% 41%">
+      <span class="tile-txt"><span class="tile-word">Fly</span><span class="tile-sub">UAV communication and localization</span></span>
+    </a>
+    <a class="tile" href="#quadruped">
+      <img src="quadruped-orchard.jpg" width="1280" height="720" alt="Quadruped robot with a sensor payload walking on grass beside crop rows" style="object-position:50% 50%">
+      <span class="tile-txt"><span class="tile-word">Walk</span><span class="tile-sub">Quadruped outdoor farm patrol</span></span>
+    </a>
+    <a class="tile" href="#amr">
+      <img src="amr-dock.jpg" width="960" height="544" alt="Autonomous mobile robot driving along a marked lane on a factory floor">
+      <span class="tile-txt"><span class="tile-word">Roll</span><span class="tile-sub">Industrial AMR navigation</span></span>
+    </a>
+  </div>
+</section>
+</div></div>
+<div class="wrap">
+
+<style>
+.proj{padding:72px 0 68px;border-top:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--accent);margin:0 0 14px}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:14px 0 0}
+.proj-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:36px 56px;margin-top:36px;align-items:start}
+.narr p{max-width:64ch;margin:0 0 18px}
+.narr h3{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:.02em;margin:26px 0 10px}
+.narr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:64ch}
+.narr li{position:relative;padding-left:20px}
+.narr li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;background:var(--accent)}
+.spec{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px 22px 20px}
+.spec h3{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+.fig{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:42px;line-height:1;font-variant-numeric:tabular-nums;margin:0}
+.fig small{font-size:.5em;font-weight:700;margin-left:.12em}
+.fig-note{margin:9px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.spec hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.bars{display:grid;gap:8px;margin-top:16px;font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center}
+.bar i{display:block;height:10px;background:var(--muted);border-radius:1px}
+.bar.hot i{background:var(--accent)}
+.bar .bv{text-align:right}
+.rows{margin:0;display:grid;gap:12px}
+.rows div{display:grid;gap:2px}
+.rows dt{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.rows dd{margin:0;font-size:15px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:12.5px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.reel{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;margin-top:44px;align-items:start}
+.stage{margin:0;min-width:0}
+.stage-frame{display:block;aspect-ratio:16/9;background:var(--stage);border-radius:4px;overflow:hidden}
+.stage-media{display:block;width:100%;height:100%;object-fit:contain;background:var(--stage)}
+.stage-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:15.5px;font-weight:500;line-height:1.35}
+.stage-n{font-family:var(--mono);font-size:12.5px;font-weight:400;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.picks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pick{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:6px;border:1px solid var(--line);border-radius:4px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.pick img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px}
+.pick-t{font-size:14px;line-height:1.3;font-weight:500}
+.pick-d{display:block;margin-top:3px;font-family:var(--mono);font-size:12px;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed="true"]{border-color:var(--accent);background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
+.refs{margin:40px 0 0;font-size:15.5px;color:var(--muted);max-width:76ch}
+.refs a{color:var(--ink)}
+@media (max-width:820px){.proj-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.reel{grid-template-columns:minmax(0,1fr)}.picks{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.pick{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px}}
+</style>
+<section class="proj" id="uav">
+  <p class="kicker">01 / Aerial</p>
+  <h2 class="sec-h">UAV communication and localization</h2>
+  <p class="meta">University of Texas at Arlington · NSF research projects · 2021 to 2026</p>
+  <div class="proj-body">
+    <div class="narr">
+      <p>Two UAVs carry rotating directional antennas and must keep them pointed at each other to hold a long-range link, including when GPS drops out. I designed the estimation and control stack and built it onto both aircraft.</p>
+      <h3>What I built</h3>
+      <ul>
+        <li>A 3D signal-strength model of the directional antenna pair, so received power (RSSI) doubles as a position measurement.</li>
+        <li>A sliding-window factor graph that fuses visual-inertial odometry, RSSI, barometer height and GPS when it is available, solved onboard with Ceres.</li>
+        <li>Antenna heading controllers: a constrained MPC that holds each antenna inside its half-power beamwidth, an LQG controller for GPS-available flight, and a fuzzy-logic distributed consensus controller for flight without GPS.</li>
+        <li>A decentralized ROS 2 system across both aircraft, with PX4 on a Pixhawk 6C, a Jetson Orin NX, a RealSense stereo camera and an Xsens IMU, and a DDS router managing sensor traffic.</li>
+      </ul>
+      <h3>Geo-localization without GNSS</h3>
+      <p>A second line of work localizes a low-altitude UAV against satellite imagery. A ConvNeXt retrieval model trained with InfoNCE contrastive learning and hard-negative sampling selects coarse candidates. Dense DINOv3 feature likelihoods and a Stein variational particle filter then refine the pose, with visual-inertial odometry as the motion prior. It runs in real time as a ROS 2 package on a Jetson Orin NX and reached meter-scale horizontal accuracy in outdoor flight tests.</p>
+    </div>
+    <aside class="spec" aria-label="Results and stack">
+      <h3>Result, flight without GPS</h3>
+      <p class="fig">1.44<small>m</small></p>
+      <p class="fig-note">Relative-position RMSE between the two UAVs, 69% lower than visual-inertial odometry alone. Ground truth from RTK GPS.</p>
+      <div class="bars" role="img" aria-label="Relative position RMSE: 4.648 m with VIO only, 1.438 m with VIO and RSSI fusion">
+        <div class="bar"><span>VIO only</span><span><i style="width:100%"></i></span><span class="bv">4.648 m</span></div>
+        <div class="bar hot"><span>VIO + RSSI</span><span><i style="width:30.9%"></i></span><span class="bv">1.438 m</span></div>
+      </div>
+      <hr>
+      <h3>Link quality</h3>
+      <p class="fig">3.83<small>dBm</small></p>
+      <p class="fig-note">RMSE between measured signal strength in flight and the ideal-alignment model.</p>
+      <hr>
+      <h3>Stack</h3>
+      <ul class="chips"><li>ROS 2</li><li>PX4</li><li>C++</li><li>Ceres Solver</li><li>OSQP</li><li>OpenVINS</li><li>Jetson Orin NX</li><li>ConvNeXt</li><li>DINOv3</li></ul>
+    </aside>
+  </div>
+
+
+  <div class="reel" data-reel>
+    <figure class="stage">
+      <span class="stage-frame"><video class="stage-media" controls muted playsinline preload="none" poster="uav-enclosure.jpg" src="uav-enclosure.mp4" width="1280" height="720" aria-label="UAV flying inside a netted outdoor test enclosure"></video></span>
+      <figcaption class="stage-cap"><span class="stage-n">1 / 5</span><span class="stage-t">Flight in the netted outdoor enclosure</span></figcaption>
+    </figure>
+    <ol class="picks">
+      <li><button class="pick" type="button" aria-pressed="true" data-src="uav-enclosure.mp4" data-poster="uav-enclosure.jpg" data-alt="UAV flying inside a netted outdoor test enclosure" data-cap="Flight in the netted outdoor enclosure"><img src="uav-enclosure.jpg" width="1280" height="720" alt="" loading="lazy"><span class="pick-t">Flight in the netted outdoor enclosure<span class="pick-d">1:01, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="uav-pair.mp4" data-poster="uav-pair.jpg" data-alt="Two UAVs with antenna payloads flying low over a grass field" data-cap="The UAV pair over the test field"><img src="uav-pair.jpg" width="720" height="1280" alt="" style="object-position:50% 43%" loading="lazy"><span class="pick-t">The UAV pair over the test field<span class="pick-d">0:24, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="uav-field.mp4" data-poster="uav-field.jpg" data-alt="Wide view of two UAVs over an open grass test field" data-cap="Field test, wide view"><img src="uav-field.jpg" width="1280" height="720" alt="" loading="lazy"><span class="pick-t">Field test, wide view<span class="pick-d">1:16, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="uav-wide.mp4" data-poster="uav-wide.jpg" data-alt="Second wide view of the test field with a UAV near the tree line" data-cap="Field test, second angle"><img src="uav-wide.jpg" width="1280" height="720" alt="" loading="lazy"><span class="pick-t">Field test, second angle<span class="pick-d">0:16, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="uav-hover.mp4" data-poster="uav-hover.jpg" data-alt="UAV hovering with the antenna system on its top deck" data-cap="Hover test" data-loop><img src="uav-hover.jpg" width="720" height="1280" alt="" style="object-position:50% 46%" loading="lazy"><span class="pick-t">Hover test<span class="pick-d">0:10, silent</span></span></button></li>
+    </ol>
+  </div>
+  <p class="refs">Related papers: <a href="#pub-tmech">IEEE/ASME Transactions on Mechatronics 2024</a>, <a href="#pub-smc">IEEE SMC 2026</a>, <a href="#pub-crc">CRC Press book chapter 2025</a>, and a <a href="#pub-ms">manuscript on simultaneous localization and heading alignment</a>.</p>
+</section>
+
+<section class="proj" id="quadruped">
+  <p class="kicker">02 / Legged</p>
+  <h2 class="sec-h">Quadruped robot outdoor farm patrol</h2>
+  <p class="meta">EmbodyX · Belmont, CA · Robotics Engineer Intern · May to Aug 2025</p>
+  <div class="proj-body">
+    <div class="narr">
+      <p>A quadruped that patrols farmland on its own has to know where it is and what it can walk on, across grass, gravel and crop rows. I built the localization and mapping layer for outdoor navigation.</p>
+      <h3>What I built</h3>
+      <ul>
+        <li>Adapted Fast-LIO2 as the LiDAR-IMU odometry front end.</li>
+        <li>Developed a 3D LiDAR ground segmentation pipeline with Progressive Morphological Filtering and RANSAC, and used it to construct the 2D occupancy grid map.</li>
+        <li>Integrated GPS, LiDAR odometry and a dynamic model to enable outdoor localization and navigation.</li>
+      </ul>
+    </div>
+    <aside class="spec" aria-label="Scope and stack">
+      <h3>Scope</h3>
+      <dl class="rows">
+        <div><dt>Odometry</dt><dd>Fast-LIO2 on 3D LiDAR and IMU</dd></div>
+        <div><dt>Mapping</dt><dd>Ground segmentation to a 2D occupancy grid</dd></div>
+        <div><dt>Localization</dt><dd>GPS fused with LiDAR odometry and a dynamic model</dd></div>
+      </dl>
+      <hr>
+      <h3>Stack</h3>
+      <ul class="chips"><li>Fast-LIO2</li><li>PMF</li><li>RANSAC</li><li>3D LiDAR</li><li>IMU</li><li>GPS</li></ul>
+    </aside>
+  </div>
+
+
+  <div class="reel" data-reel>
+    <figure class="stage">
+      <span class="stage-frame"><video class="stage-media" controls muted playsinline preload="none" loop poster="quadruped-orchard.jpg" src="quadruped-orchard.mp4" width="1280" height="720" aria-label="Quadruped robot walking on grass beside crop rows"></video></span>
+      <figcaption class="stage-cap"><span class="stage-n">1 / 2</span><span class="stage-t">Walking beside the crop rows</span></figcaption>
+    </figure>
+    <ol class="picks">
+      <li><button class="pick" type="button" aria-pressed="true" data-src="quadruped-orchard.mp4" data-poster="quadruped-orchard.jpg" data-alt="Quadruped robot walking on grass beside crop rows" data-cap="Walking beside the crop rows" data-loop><img src="quadruped-orchard.jpg" width="1280" height="720" alt="" loading="lazy"><span class="pick-t">Walking beside the crop rows<span class="pick-d">0:05, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="quadruped-gravel.mp4" data-poster="quadruped-gravel.jpg" data-alt="Quadruped robot with LiDAR and compute payload crossing gravel and dry grass" data-cap="Crossing gravel and dry grass" data-loop><img src="quadruped-gravel.jpg" width="1280" height="720" alt="" loading="lazy"><span class="pick-t">Crossing gravel and dry grass<span class="pick-d">0:12, silent</span></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section class="proj" id="amr">
+  <p class="kicker">03 / Wheeled</p>
+  <h2 class="sec-h">Industrial AMR navigation and localization</h2>
+  <p class="meta">Bayro LLC · Carrollton, TX · Robotics Engineer · May 2026 to present</p>
+  <div class="proj-body">
+    <div class="narr">
+      <p>A fleet of autonomous mobile robots moving through a factory. I designed the navigation system end to end, from fleet dispatch down to wheel commands, and the localization stack underneath it.</p>
+      <h3>Navigation</h3>
+      <ul>
+        <li>A 10 Hz central kernel with A* global planning and zone-capacity traffic management for multiple robots.</li>
+        <li>Per-vehicle Nav2 stacks running an MPPI controller that I ported and tuned in the field.</li>
+      </ul>
+      <h3>Localization</h3>
+      <ul>
+        <li>Dual-LiDAR scan merging, with an EKF that fuses wheel odometry, laser odometry (RF2O) and IMU and feeds scan-matching localization against the map.</li>
+        <li>A self-healing localization manager that gates absolute-pose corrections and relocalizes automatically with a sequential particle filter on the SLAM pose graph.</li>
+        <li>Validated in Gazebo and Isaac Sim, then deployed on Jetson Orin vehicles.</li>
+      </ul>
+    </div>
+    <aside class="spec" aria-label="Results and stack">
+      <h3>Result, on hardware</h3>
+      <p class="fig">2.4<small>cm</small></p>
+      <p class="fig-note">Cross-track error at a 0.43 m/s cruise with the ported, field-tuned MPPI controller.</p>
+      <hr>
+      <h3>Stack</h3>
+      <ul class="chips"><li>ROS 2</li><li>Nav2</li><li>MPPI</li><li>A*</li><li>EKF</li><li>RF2O</li><li>Gazebo</li><li>Isaac Sim</li><li>Jetson Orin</li></ul>
+    </aside>
+  </div>
+
+
+  <div class="reel" data-reel>
+    <figure class="stage">
+      <span class="stage-frame"><video class="stage-media" controls muted playsinline preload="none" poster="amr-dock.jpg" src="amr-dock.mp4" width="960" height="544" aria-label="AMR driving a marked lane, docking under a loaded cart and carrying it away"></video></span>
+      <figcaption class="stage-cap"><span class="stage-n">1 / 3</span><span class="stage-t">Docking under a loaded cart and carrying it off</span></figcaption>
+    </figure>
+    <ol class="picks">
+      <li><button class="pick" type="button" aria-pressed="true" data-src="amr-dock.mp4" data-poster="amr-dock.jpg" data-alt="AMR driving a marked lane, docking under a loaded cart and carrying it away" data-cap="Docking under a loaded cart and carrying it off"><img src="amr-dock.jpg" width="960" height="544" alt="" loading="lazy"><span class="pick-t">Docking under a loaded cart and carrying it off<span class="pick-d">1:16, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="amr-pickup.mp4" data-poster="amr-pickup.jpg" data-alt="AMR driving back along the lane and picking up an empty cart" data-cap="Return leg and pickup of an empty cart"><img src="amr-pickup.jpg" width="960" height="544" alt="" loading="lazy"><span class="pick-t">Return leg and pickup of an empty cart<span class="pick-d">1:07, silent</span></span></button></li>
+      <li><button class="pick" type="button" aria-pressed="false" data-src="amr-deliver.mp4" data-poster="amr-deliver.jpg" data-alt="AMR carrying a cart into a station and undocking" data-cap="Dropping the cart at a station"><img src="amr-deliver.jpg" width="960" height="544" alt="" loading="lazy"><span class="pick-t">Dropping the cart at a station<span class="pick-d">0:39, silent</span></span></button></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.pubs,.cv-sec,.contact{padding:72px 0;border-top:1px solid var(--line)}
+.pub-list{list-style:none;margin:32px 0 0;padding:0}
+.pub{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 24px;padding:20px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.pub-year{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+.pub-title{font-family:var(--body);font-weight:600;font-size:18px;line-height:1.35;max-width:60ch;letter-spacing:0}
+.pub-by{margin:6px 0 0;color:var(--muted);font-size:15.5px;line-height:1.5;max-width:72ch}
+.pub-by b{color:var(--ink);font-weight:600}
+.pub-links{margin:8px 0 0;font-family:var(--mono);font-size:13px}
+@media (max-width:600px){.pub{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pubs" id="publications">
+  <h2 class="sec-h">Publications</h2>
+  <ol class="pub-list">
+    <li class="pub" id="pub-smc">
+      <span class="pub-year">2026</span>
+      <div>
+        <h3 class="pub-title">Dense Feature-Based Geolocalization for UAVs via Stein Variational Gradient Descent Particle Filter</h3>
+        <p class="pub-by"><b>J. Chang</b>, Y. Wan. IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, October 2026.</p>
+        <p class="pub-links"><a href="https://doi.org/10.1109/SMC63593.2026.11788503">doi.org/10.1109/SMC63593.2026.11788503 ↗</a></p>
+      </div>
+    </li>
+    <li class="pub" id="pub-crc">
+      <span class="pub-year">2025</span>
+      <div>
+        <h3 class="pub-title">On-Demand Emergency Aerial Communication Using Directional Antennas: A CPS Co-design Approach</h3>
+        <p class="pub-by"><b>J. Chang</b>, S. Li, M. Liu, Y. Wan, S. Fu, J. Xie, K. Lu. Chapter 13 in <i>Smarter Cyber Physical Systems: Enabling Methodologies and Applications</i>, CRC Press.</p>
+        <p class="pub-links"><a href="https://books.google.com/books?id=zIONEQAAQBAJ&amp;pg=PT395">Google Books ↗</a></p>
+      </div>
+    </li>
+    <li class="pub" id="pub-tmech">
+      <span class="pub-year">2024</span>
+      <div>
+        <h3 class="pub-title">RSSI-Based Distributed Control to Align Directional Antenna Pairs for UAV Communication</h3>
+        <p class="pub-by">A. T. Koru, <b>J. Chang</b>, Y. Wan. IEEE/ASME Transactions on Mechatronics, vol. 29, no. 4, pp. 2877–2885.</p>
+        <p class="pub-links"><a href="https://doi.org/10.1109/TMECH.2024.3403911">doi.org/10.1109/TMECH.2024.3403911 ↗</a></p>
+      </div>
+    </li>
+    <li class="pub" id="pub-ms">
+      <span class="pub-year">Manuscript</span>
+      <div>
+        <h3 class="pub-title">Simultaneous UAV Localization and Heading Alignment for Directional Aerial Communication</h3>
+        <p class="pub-by"><b>J. Chang</b>, A. T. Koru, Y. Wan, J. Xie, K. Lu, S. Fu.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<style>
+.cv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-top:32px}
+.cv h3{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+.cv h3:not(:first-child){margin-top:36px}
+.job{padding:16px 0;border-top:1px solid var(--line)}
+.job-h{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;align-items:baseline}
+.job-h strong{font-size:17.5px;font-weight:600}
+.job-h span{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.job p{margin:4px 0 0;color:var(--muted);font-size:15.5px;line-height:1.5;max-width:60ch}
+.job p.role{color:var(--ink)}
+.skill{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.skill > span{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+@media (max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.skill{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cv-sec" id="experience">
+  <h2 class="sec-h">Experience and education</h2>
+  <div class="cv">
+    <div>
+      <h3>Experience</h3>
+      <div class="job">
+        <div class="job-h"><strong>Bayro LLC</strong><span>May 2026 to present</span></div>
+        <p class="role">Robotics Engineer · Carrollton, TX</p>
+        <p>Navigation and localization system design for industrial AMRs, from fleet dispatch to wheel commands.</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><strong>EmbodyX</strong><span>May to Aug 2025</span></div>
+        <p class="role">Robotics Engineer Intern · Belmont, CA</p>
+        <p>Outdoor localization and mapping for a quadruped farm patrol robot. Also fine-tuned an efficient vision-language-action model for a WidowX arm and deployed it on a Jetson Orin AGX with INT4 quantization and NanoLLM for real-time edge inference.</p>
+      </div>
+      <h3>Education</h3>
+      <div class="job">
+        <div class="job-h"><strong>University of Texas at Arlington</strong><span>Aug 2021 to May 2026</span></div>
+        <p class="role">Ph.D. studies, Electrical Engineering · GPA 4.00</p>
+        <p>NSF research projects on emergency-response UAV communication and on UAV geo-localization in GNSS-denied environments.</p>
+      </div>
+      <div class="job">
+        <div class="job-h"><strong>The George Washington University</strong><span>Jan 2018 to Jan 2020</span></div>
+        <p class="role">M.S., Mechanical Engineering · GPA 3.6</p>
+      </div>
+    </div>
+    <div>
+      <h3>Skills</h3>
+      <div class="skill"><span>Languages</span><ul class="chips"><li>C++</li><li>Python</li><li>MATLAB</li><li>Bash</li></ul></div>
+      <div class="skill"><span>Robotics</span><ul class="chips"><li>ROS / ROS 2</li><li>Nav2</li><li>PX4</li><li>Ceres Solver</li><li>PCL</li><li>OpenCV</li></ul></div>
+      <div class="skill"><span>ML and edge</span><ul class="chips"><li>PyTorch</li><li>TensorRT</li><li>NVIDIA Jetson</li></ul></div>
+      <div class="skill"><span>Simulation</span><ul class="chips"><li>Isaac Sim</li><li>Gazebo</li><li>Simulink</li><li>Foxglove</li><li>SolidWorks</li></ul></div>
+      <div class="skill"><span>Tooling</span><ul class="chips"><li>Linux</li><li>Git</li><li>CMake</li><li>GDB</li><li>Docker</li><li>Jira</li><li>Confluence</li><li>Postman</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding-bottom:96px}
+.mail{display:inline-block;margin-top:22px;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(20px,3.6vw,38px);letter-spacing:-.01em;overflow-wrap:anywhere;text-decoration-thickness:.07em}
+.contact .links{margin-top:24px}
+.foot{margin:56px 0 0;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+</style>
+<section class="contact" id="contact">
+  <h2 class="sec-h">Get in touch</h2>
+  <a class="mail" href="mailto:jiajianchang1994@gmail.com">jiajianchang1994@gmail.com</a>
+  <div class="links">
+    <button class="btn copy" type="button" data-copy="jiajianchang1994@gmail.com">Copy email</button>
+  </div>
+</section>
+
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  var label=b.textContent;
+  b.addEventListener('click',function(){
+    var done=function(t){b.textContent=t;setTimeout(function(){b.textContent=label},1800)};
+    try{navigator.clipboard.writeText(b.dataset.copy).then(function(){done('Copied')},function(){done('Select the address to copy')})}
+    catch(e){done('Select the address to copy')}
+  });
+});
+document.querySelectorAll('[data-reel]').forEach(function(r){
+  var v=r.querySelector('.stage-media'),t=r.querySelector('.stage-t'),n=r.querySelector('.stage-n'),picks=[].slice.call(r.querySelectorAll('.pick'));
+  var quiet=function(p){if(p&&p.catch)p.catch(function(){})};
+  picks.forEach(function(p,i){p.addEventListener('click',function(){
+    if(p.getAttribute('aria-pressed')==='true'){if(v.paused)quiet(v.play());else v.pause();return}
+    v.pause();v.poster=p.dataset.poster;v.loop=p.hasAttribute('data-loop');v.setAttribute('aria-label',p.dataset.alt);v.src=p.dataset.src;v.load();
+    t.textContent=p.dataset.cap;n.textContent=(i+1)+' / '+picks.length;
+    picks.forEach(function(q){q.setAttribute('aria-pressed',q===p?'true':'false')});
+    quiet(v.play());
+  })});
+});
+</script>
+</body>
+</html>
